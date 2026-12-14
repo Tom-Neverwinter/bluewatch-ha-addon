@@ -1,5 +1,5 @@
 name: BlueWatch
-version: "2.1.0-1"
+version: "2.1.0-2"
 slug: bluewatch
 description: Passive Bluetooth presence monitor (PolarPatch/BlueWatch v2.1.0), Bluetooth only
 url: https://github.com/PolarPatch/BlueWatch
@@ -12,6 +12,8 @@ boot: auto
 # BlueZ is reached over the host D-Bus; hcitool's raw HCI sockets only work in the host network namespace.
 host_dbus: true
 host_network: true
+# USB serial for a Meshtastic/MeshCore node on the Mesh page.
+uart: true
 privileged:
   - NET_ADMIN
   - NET_RAW

@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends bluez jq curl c
 WORKDIR /app
 RUN curl -fsSL "https://github.com/PolarPatch/BlueWatch/archive/${BW_SHA}.tar.gz" \
       | tar xz --strip-components=1 \
-    && pip install --no-cache-dir .
+    && pip install --no-cache-dir ".[mesh]"
 
 COPY run.sh /run.sh
 RUN chmod +x /run.sh
