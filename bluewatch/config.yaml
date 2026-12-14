@@ -1,0 +1,24 @@
+name: BlueWatch
+version: "2.1.0-1"
+slug: bluewatch
+description: Passive Bluetooth presence monitor (PolarPatch/BlueWatch v2.1.0), Bluetooth only
+url: https://github.com/PolarPatch/BlueWatch
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+# BlueZ is reached over the host D-Bus; hcitool's raw HCI sockets only work in the host network namespace.
+host_dbus: true
+host_network: true
+privileged:
+  - NET_ADMIN
+  - NET_RAW
+webui: "http://[HOST]:[PORT:8642]/"
+ports:
+  8642/tcp: null
+options:
+  adapter: hci1
+schema:
+  adapter: str
